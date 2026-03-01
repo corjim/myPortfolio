@@ -1,0 +1,56 @@
+<%- include("partials/header.ejs") %>
+
+    <section class="container mt-5">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">My Projects</h1>
+            <p class="lead">
+                A selection of projects demonstrating my backend development,
+                problem-solving, and full-stack engineering skills.
+            </p>
+        </div>
+
+        <div class="row">
+            <% projects.forEach(project=> { %>
+
+
+                <!-- Project 1 -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="<%= project.pic%>" class="card-img-top" alt="Project Screenshot">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">
+                                <%= project.title %>
+                            </h5>
+                            <p class="card-text">
+                                <%= project.description %>
+                            </p>
+
+                            <div class="mb-3">
+                                <% project.tech.forEach(tech=> { %>
+                                    <span class="badge bg-secondary me-1">
+                                        <%= tech %>
+                                    </span>
+                                    <% }) %>
+
+                            </div>
+
+                            <div class="mt-auto">
+                                <a href=<%=project.github %> class="btn btn-outline-dark btn-sm me-2"
+                                    target="_blank">
+                                    GitHub
+                                </a>
+                                <a href="#" class="btn btn-dark btn-sm" target="_blank">
+                                    Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <% }) %>
+
+        </div>
+    </section>
+
+    <%- include("partials/footer.ejs") %>
